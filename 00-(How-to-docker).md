@@ -53,6 +53,7 @@ eval $(docker-machine env Char)
 
 #### Проверка
 Получить айпишники других машин ранее созданных, например
+
 $ docker-machine ip dev
 192.168.99.104
 $ docker-machine ip dev dev2
