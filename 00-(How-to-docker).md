@@ -636,16 +636,27 @@ docker ps
 
 ***
 
-### 33. 
+### 33. Удали все образы контейнеров, хранящиеся на виртуальной машине Char с помощью одной команды
 
-[документация ]()
-
-[документация ]()
+[документация docker rmi](https://docs.docker.com/engine/reference/commandline/rmi/)
 
 #### Решение
-
+docker rmi $(docker images -a -q)
 
 #### Объяснение
+rmi — удаляет один или несколько образов.
 
+### 34. Удали виртуалку Aiur без использования rm-rf. 
 
-#### Проверка
+[документация docker rm](https://docs.docker.com/engine/reference/commandline/rm/)
+
+#### Решение
+docker-machine rm -y Aiur
+
+#### Объяснение
+docker-machine:
+
+rm — Remove a machine.
+docker-machine rm --help:
+
+-y — Assumes automatic yes to proceed with remove, without prompting further user confirmation.
