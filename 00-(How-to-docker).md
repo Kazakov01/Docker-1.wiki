@@ -108,6 +108,7 @@ docker pull hello-world
 ***
 
 ***
+
 ### 05. Запусти контейнер hello-world и убедись, что он печатает приветственное сообщение.
 
 [документация docker run](https://docs.docker.com/engine/reference/commandline/run/)
@@ -124,6 +125,7 @@ docker run hello-world
 ***
 
 ***
+
 ### 06. Запусти контейнер nginx, доступный в Docker Hub, в качестве фоновой задачи. Он должен называться overlord, иметь возможность перезапускаться самостоятельно, а его порт 80 должен быть подключен к порту 5000 Char. Можешь проверить правильность контейнера, нажав [сюда](http://<ip-de-char>:5000) или написав вручную http://<ip-de-char>:5000 в своем веб-браузере.
 
 [документация docker run](https://docs.docker.com/engine/reference/commandline/run/)
@@ -135,11 +137,11 @@ docker run -d -p 5000:80 --name overlord --restart=always nginx
 #### Объяснение
 docker run --help:
 
--d, --detach — Запускает контейнер в фоновом режиме и печатает ID контейнера.
+-d, --detach — запускает контейнер в фоновом режиме и печатает ID контейнера.
 
---name string — Даёт имя контейнера.
+--name string — даёт имя контейнера.
 
--p, --publish list — Публикует порт(ы) контейнера на хосте.
+-p, --publish list — публикует порт(ы) контейнера на хосте.
 
 
 #### Проверка
@@ -152,7 +154,6 @@ docker run --help:
 
 [документация docker inspect](https://docs.docker.com/engine/reference/commandline/inspect/)
 
-[документация ]()
 
 #### Решение
 docker inspect -f '{{.NetworkSettings.IPAddress}}' overlord
@@ -164,7 +165,7 @@ docker inspect -f '{{.NetworkSettings.IPAddress}}' overlord
 172.17.0.2
 docker inspect --help:
 
--f, --format string — Format the output using the given Go template.
+-f, --format string — форматирует вывод, используя данный шаблон.
 
 #### Проверка
 
@@ -176,17 +177,15 @@ docker inspect --help:
 
 [документация docker run](https://docs.docker.com/engine/reference/commandline/run/)
 
-[документация ]()
-
 #### Решение
 docker run -it --rm alpine /bin/sh
 
 #### Объяснение
--i, --interactive — Keep STDIN open even if not attached.
+-i, --interactive — оставляет STDIN ([стандартный поток ввода](https://ru.wikipedia.org/wiki/Стандартные_потоки))открытым.
 
--t, --tty — Allocate a pseudo-TTY.
+-t, --tty — размещает(включает) pseudo-tty (Устройство которое имеет функции физического терминала, фактически не являясь им).
 
---rm — Automatically remove the container when it exits.
+--rm — автоматически удаляет контейнер при выходе.
 
 #### Проверка
 
@@ -194,14 +193,14 @@ docker run -it --rm alpine /bin/sh
 
 ***
 
-### 09. Из оболочки контейнера debian установи через диспетчер пакетов контейнера все, что нужно для компиляции исходного кода C и помести его в репозиторий git (конечно, перед этим убедись, что диспетчер пакетов и пакеты, уже находящиеся в контейнере, обновлены) . В этом упражнении следует указать только команды, которые будут запускаться непосредственно в контейнере.
+### 09. Из оболочки контейнера debian установи через диспетчер пакетов контейнера все, что нужно для компиляции исходного кода C и помести его в репозиторий git (конечно, перед этим убедись, что диспетчер пакетов и сами пакеты, уже находящиеся в контейнере, обновлены) . В этом упражнении следует указать только команды, которые будут запускаться непосредственно в контейнере.
 
 [документация ]()
 
 [документация ]()
 
 #### Решение
-запусти контейне командой
+запусти контейнер командой
 docker run -ti --rm debian
 
 На упражнение ответом являются следующие команды
@@ -225,17 +224,14 @@ apt-get install -y build-essential git
 
 [документация docker volume create](https://docs.docker.com/engine/reference/commandline/volume_create/)
 
-[документация ]()
-
 #### Решение
 docker volume create --name hatchery
 
-
 #### Объяснение
-
+--name - присваивает имя
 
 #### Проверка
-эту команду делай [docker volume ls] пару раз в день и ничего болеть не будет(https://docs.docker.com/engine/reference/commandline/volume_ls/)
+эту команду делай [docker volume ls](https://docs.docker.com/engine/reference/commandline/volume_ls/) пару раз в день и ничего болеть не будет
 
 ***
 
@@ -245,12 +241,55 @@ docker volume create --name hatchery
 
 [документация docker volume ls](https://docs.docker.com/engine/reference/commandline/volume_ls/)
 
-[документация ]()
-
 #### Решение
 docker volume ls
 
 #### Объяснение
+ls вместо тысячи слов
+
+#### Проверка
+ls вместо двухтысяч слов
+
+***
+
+***
+
+### 12. Запусти контейнер mysql в качестве фоновой задачи. Он должен иметь возможность перезапускаться самостоятельно в случае ошибки, а пароль root базы данных должен быть Kerrigan. Также убедись, что база данных хранится в томе hatchery (инкубаторий), что контейнер напрямую создает базу данных с именем zerglings, а сам контейнер называется spawning-pool.
+
+[документация MySql Docker](https://hub.docker.com/_/mysql/)
+
+#### Решение
+docker run -d --name spawning-pool --restart=on-failure:10 -e MYSQL_ROOT_PASSWORD=Kerrigan -e MYSQL_DATABASE=zerglings -v hatchery:/var/lib/mysql mysql --default-authentication-plugin=mysql_native_password
+
+или
+
+docker run -d --name spawning-pool --restart=on-failure:10 -e MYSQL_ROOT_PASSWORD=Kerrigan -e MYSQL_DATABASE=zerglings -v hatchery:/var/lib/mysql mysql:5.7
+
+#### Объяснение
+docker run --help:
+
+-e, --env list — обозначает переменные среды.
+
+/var/lib/mysql - директория по умолчанию, где MySql контейнер пишет свои файлы
+
+MYSQL_ROOT_PASSWORD - переменная обязательная и обозначает пароль, который будет установлен в качестве пароля для MySQL аккаунта корня суперпользователя.
+
+MYSQL_DATABASE - эта переменная не является обязательной и позволяет указать имя базы данных, которая будет создана при запуске образа. Если был указан пользователь / пароль, то этому пользователю будет предоставлен доступ суперпользователя (соответствующий GRANT ALL) к этой базе данных.
+
+#### Проверка
+
+***
+
+***
+
+### 13. Распечатай переменные среды контейнера spawning-pool одной командой, чтобы убедиться, что правильно настроил свой контейнер.
+
+[документация docker inspect](https://docs.docker.com/engine/reference/commandline/inspect/)
+
+#### Решение
+docker inspect -f '{{.Config.Env}}' spawning-pool
+
+#### Объяснение
 
 
 #### Проверка
@@ -259,13 +298,32 @@ docker volume ls
 
 ***
 
-### 12. 
+### 14. Запусти контейнер wordpress в качестве фоновой задачи, просто для удовольствия. Контейнер должен называться lair, его порт 80 должен быть привязан к порту 8080 виртуальной машины, и он должен иметь возможность использовать контейнер spawning-pool в качестве службы базы данных. Можешь попытаться получить доступ к lair на своей машине через веб-браузер, указав IP-адрес виртуальной машины в качестве URL-адреса. Поздравляю, ты только что развернул сайт на Wordpress двумя командами!
 
 [документация ]()
 
 [документация ]()
 
 #### Решение
+docker run -d --name lair -p 8080:80 --link spawning-pool:mysql wordpress
+
+#### Объяснение
+
+
+#### Проверка
+
+***
+
+***
+
+### 15. Запусти контейнер phpmyadmin в качестве фоновой задачи. Он должен называться roach-warden, его порт 80 должен быть привязан к порту 8081 виртуальной машины, и он должен иметь возможность исследовать базу данных, хранящуюся в контейнере нерестового пула.
+
+[документация ]()
+
+[документация ]()
+
+#### Решение
+docker run --name roach-warden  -d --link spawning-pool:db -p 8081:80 phpmyadmin/phpmyadmin
 
 
 #### Объяснение
@@ -277,14 +335,12 @@ docker volume ls
 
 ***
 
-### 13. 
+### 16. Просматри журналы контейнера spawning-pool в реальном времени, не запуская его оболочку.
 
-[документация ]()
-
-[документация ]()
+[документация docker logs](https://docs.docker.com/engine/reference/commandline/logs/)
 
 #### Решение
-
+docker logs -f spawning-pool
 
 #### Объяснение
 
@@ -295,68 +351,12 @@ docker volume ls
 
 ***
 
-### 14. 
+### 17. Покажи все активные в данный момент контейнеры на виртуальной машине Char
 
-[документация ]()
-
-[документация ]()
+[документация docker ps](https://docs.docker.com/engine/reference/commandline/ps/)
 
 #### Решение
-
-
-#### Объяснение
-
-
-#### Проверка
-
-***
-
-***
-
-### 15. 
-
-[документация ]()
-
-[документация ]()
-
-#### Решение
-
-
-#### Объяснение
-
-
-#### Проверка
-
-***
-
-***
-
-### 16. 
-
-[документация ]()
-
-[документация ]()
-
-#### Решение
-
-
-#### Объяснение
-
-
-#### Проверка
-
-***
-
-***
-
-### 17. 
-
-[документация ]()
-
-[документация ]()
-
-#### Решение
-
+docker ps
 
 #### Объяснение
 
