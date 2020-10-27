@@ -619,19 +619,16 @@ docker ps
 
 ***
 
-### 32. 
+### 32. Принудительно завершить работу и удалить все контейнеры (независимо от их статуса) одной командой.
 
-[документация ]()
-
-[документация ]()
+[документация docker rm](https://docs.docker.com/engine/reference/commandline/rm/)
 
 #### Решение
-
+docker rm -f $(docker ps -a -q)
 
 #### Объяснение
 
 
-#### Проверка
 ***
 
 ***
@@ -648,15 +645,14 @@ rmi — удаляет один или несколько образов.
 
 ### 34. Удали виртуалку Aiur без использования rm-rf. 
 
-[документация docker rm](https://docs.docker.com/engine/reference/commandline/rm/)
+[документация docker-machine rm](https://docs.docker.com/machine/reference/rm/)
 
 #### Решение
 docker-machine rm -y Aiur
 
 #### Объяснение
-docker-machine:
 
-rm — Remove a machine.
+rm — удаляет машину.
 docker-machine rm --help:
 
--y — Assumes automatic yes to proceed with remove, without prompting further user confirmation.
+-y — автоматическое «да» для продолжения удаления без запроса дополнительного подтверждения пользователя.
