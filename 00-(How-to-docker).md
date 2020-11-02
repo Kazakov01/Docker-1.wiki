@@ -354,69 +354,76 @@ docker logs -f spawning-pool
 docker ps
 
 #### Объяснение
-
-
-#### Проверка
+docker ps выводит контейнеры
 
 ***
 
 ***
 
-### 18. 
+### 18. Перезапусти контейнер overlord.
 
-[документация ]()
-
-[документация ]()
+[документация docker restart](https://docs.docker.com/engine/reference/commandline/restart/)
 
 #### Решение
 
+docker restart overlord
 
 #### Объяснение
 
-
-#### Проверка
-
-***
+restart — перезапускает один или несколько контейнеров
 
 ***
 
-### 19. 
+***
 
-[документация ]()
+### 19. Запусти контейнер с именем Abathur. Это будет контейнер Python, версия 2-slim, его корневая папка будет привязана к папке HOME на твоем хосте, а его порт 3000 будет привязан к порту 3000 виртуальной машины. Персонализируй этот контейнер, чтобы мог использовать [Flask](https://ru.wikipedia.org/wiki/Flask_(%D0%B2%D0%B5%D0%B1-%D1%84%D1%80%D0%B5%D0%B9%D0%BC%D0%B2%D0%BE%D1%80%D0%BA)) в последней версии. Убедись, что Flask может обслуживать html-страницу, отображающую «Hello World» с тегами <h1>. Проверь, что контейнер правильно настроен, получив доступ через curl или веб-браузер к IP-адресу виртуальной машины на порту 3000. Перечисли все необходимые команды в своем репозитории.
 
-[документация ]()
+[документация docker exec](https://docs.docker.com/engine/reference/commandline/exec/)
+
+[документация flask](https://flask.palletsprojects.com/en/1.0.x/quickstart/)
 
 #### Решение
 
+docker run --name Abathur -v ~/:/root -p 3000:3000 -dit python:2-slim
+
+docker exec Abathur pip install Flask
+
+echo 'from flask import Flask\napp = Flask(__name__)\n@app.route("/")\ndef hello_world():\n\treturn "<h1>Hello, World!</h1>"' > ~/app.py
+docker exec -e FLASK_APP=/root/app.py Abathur flask run --host=0.0.0.0 --port 3000
 
 #### Объяснение
 
+Команда docker exec запускает новую команду в работающем контейнере.
 
-#### Проверка
+--env, -e - Установливает переменные окружения.
 
 ***
 
 ***
 
-### 20. 
+### 20. Создай локальный swarm, его менеджером должна быть виртуальная машина Char.
 
-[документация ]()
+[документация docker swarm](https://docs.docker.com/engine/reference/commandline/swarm/)
 
-[документация ]()
+[документация docker swarm init](https://docs.docker.com/engine/reference/commandline/swarm_init/)
+
+[документация по созданию swarm](https://docs.docker.com/engine/swarm/swarm-tutorial/create-swarm/)
 
 #### Решение
 
+docker swarm init --advertise-addr $(docker-machine ip Char)
 
 #### Объяснение
 
+Запусти следующую команду чтобы создать новый swarm
 
-#### Проверка
+docker swarm init --advertise-addr <MANAGER-IP>
 
 ***
 
 ***
 
-### 21. 
+### 21. Создай другую виртуалку с помощью docker-machine используя виртуалбокс драйвер и назови её Aiur.
 
 [документация ]()
 
@@ -424,6 +431,7 @@ docker ps
 
 #### Решение
 
+docker-machine create --driver virtualbox Aiur
 
 #### Объяснение
 
