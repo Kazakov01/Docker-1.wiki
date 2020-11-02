@@ -156,12 +156,13 @@ docker run --help:
 
 
 #### Решение
+
 docker inspect -f '{{.NetworkSettings.IPAddress}}' overlord
 
 #### Объяснение
 Также можно отключить docker по умолчанию, чтобы проверить вывод команды docker, чтобы получить только значение IP-адреса:
 
-# docker inspect -f '{{ .NetworkSettings.IPAddress }}' e350390fd549
+docker inspect -f '{{ .NetworkSettings.IPAddress }}' e350390fd549
 172.17.0.2
 docker inspect --help:
 
