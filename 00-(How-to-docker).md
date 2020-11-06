@@ -422,7 +422,7 @@ docker swarm init --advertise-addr <MANAGER-IP>
 
 ### 21. Создай другую виртуалку с помощью docker-machine используя виртуалбокс драйвер и назови её Aiur.
 
-[документация ]()
+[документация docker-machine create](https://docs.docker.com/machine/reference/create/)
 
 #### Решение
 
@@ -430,21 +430,21 @@ docker-machine create --driver virtualbox Aiur
 
 #### Объяснение
 
-
-#### Проверка
-
-***
+создаётся машина с использованием VirtualBox драйвера с названием Aiur
 
 ***
 
-### 22. 
+***
 
-[документация ]()
+### 22. Назначь Aiur подчинённым в локальном swarm в котором Char является лилером (комманда для управления Aiur'ом не требуется).
 
-[документация ]()
+[документация docker-machine ssh](https://docs.docker.com/machine/reference/ssh/)
+
+[документация docker swarm join](https://docs.docker.com/engine/swarm/join-nodes/)
 
 #### Решение
 
+docker-machine ssh Aiur "docker swarm join --token $(docker swarm join-token worker -q) $(docker-machine ip Char):2377"
 
 #### Объяснение
 
@@ -617,14 +617,12 @@ docker-machine create --driver virtualbox Aiur
 
 ***
 
-### 32. Принудительно завершить работу и удалить все контейнеры (независимо от их статуса) одной командой.
+### 32. Принудительно заверши работу и удали все контейнеры (независимо от их статуса) одной командой.
 
 [документация docker rm](https://docs.docker.com/engine/reference/commandline/rm/)
 
 #### Решение
 docker rm -f $(docker ps -a -q)
-
-#### Объяснение
 
 
 ***
