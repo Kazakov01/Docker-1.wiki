@@ -455,7 +455,106 @@ docker-machine ssh Aiur "docker swarm join --token $(docker swarm join-token wor
 
 ***
 
-### 23. 
+### 23. Create an overlay-type internal network that you will name overmind.
+
+[документация docker network create](https://docs.docker.com/engine/reference/commandline/network_create/)
+
+[документация docker network](https://docs.docker.com/engine/reference/commandline/network/)
+
+#### Решение
+docker network create -d overlay overmind
+
+#### Объяснение
+-d, --driver string — Driver to manage the Network (default "bridge").
+
+***
+
+***
+
+### 24. Launch a rabbitmq SERVICE that will be named orbital-command. You should define a specific user and password for the RabbitMQ service, they can be whatever you want. This service will be on the overmind network.
+
+[документация docker service create](https://docs.docker.com/engine/reference/commandline/service_create/)
+
+[документация docker rabbit mq](https://hub.docker.com/_/rabbitmq/)
+
+#### Решение
+docker service create -d --network overmind --name orbital-command -e RABBITMQ_DEFAULT_USER=root -e RABBITMQ_DEFAULT_PASS=root rabbitmq
+
+#### Объяснение
+
+If you wish to change the default username and password of guest / guest, you can do so with the RABBITMQ_DEFAULT_USER and RABBITMQ_DEFAULT_PASS environmental variables:
+
+$ docker run -d --hostname my-rabbit --name some-rabbit -e RABBITMQ_DEFAULT_USER=user -e RABBITMQ_DEFAULT_PASS=password rabbitmq:3-management
+docker service create --help:
+
+-d, --detach — Exit immediately instead of waiting for the service to converge (default true).
+If I didn't use -d flag, I get the following output:
+
+Since --detach=false was not specified, tasks will be created in the background.
+In a future release, --detach=false will become the default.
+
+***
+
+***
+
+### 25. List all the services of the local swarm.
+
+[документация docker service ls](https://docs.docker.com/engine/reference/commandline/service_ls/)
+
+[документация docker service](https://docs.docker.com/engine/reference/commandline/service_ls/)
+
+#### Решение
+docker service ls
+
+#### Объяснение
+docker service:
+
+ls — List services.
+
+***
+
+***
+
+### 26. Launch a 42school/engineering-bay service in two replicas and make sure that the service works properly (see the documentation provided at hub.docker.com). This service will be named engineering-bay and will be on the overmind network.
+
+[документация 42school/engineering-bay service](https://hub.docker.com/r/42school/engineering-bay/)
+
+[документация docker service create](https://docs.docker.com/engine/reference/commandline/service_create/)
+
+#### Решение
+docker service create -d --network overmind --name engineering-bay --replicas 2 -e OC_USERNAME=root -e OC_PASSWD=root 42school/engineering-bay
+
+#### Объяснение
+You must have an orbital-command running on your host or swarm, accessible with the same name into your network.
+
+To connect to this orbital-command, you must set a
+
+OC_USERNAME : Username used to access to orbital-command
+OC_PASSWD : Password used to access to orbital-command
+
+
+***
+
+***
+
+### 27. Get the real-time logs of one the tasks of the engineering-bay service.
+
+[документация docker service logs](https://docs.docker.com/engine/reference/commandline/service_logs/)
+
+#### Решение
+docker service logs -f $(docker service ps engineering-bay -f "name=engineering-bay.1" -q)
+
+#### Объяснение
+
+The name filter matches on task names.
+
+$ docker service ps -f "name=redis.1" redis
+
+***
+
+***
+
+### 28. ... Damn it, a group of zergs is attacking orbital-command, and shutting down the engineering-bay service won’t help at all... You must send a troup of Marines to eliminate the intruders. Launch a 42school/marine-squad in two replicas, and make sure that the service works properly (see the documentation provided at hub.docker.com). This service will be named... marines and will be on the overmind network.
 
 [документация ]()
 
@@ -473,149 +572,69 @@ docker-machine ssh Aiur "docker swarm join --token $(docker swarm join-token wor
 
 ***
 
-### 24. 
+### 29. Display all the tasks of the marines service.
 
-[документация ]()
+[документация docker service ps](https://docs.docker.com/engine/reference/commandline/service_ps/)
 
-[документация ]()
 
 #### Решение
-
+docker service ps marines
 
 #### Объяснение
+docker service:
 
+ps — List the tasks of one or more services.
 
-#### Проверка
 
 ***
 
 ***
 
-### 25. 
+### 30.  Increase the number of copies of the marines service up to twenty, because there’s never enough Marines to eliminate Zergs. (Remember to take a look at the tasks and logs of the service, you’ll see, it’s fun.)
 
-[документация ]()
+[документация docker service scale](https://docs.docker.com/engine/reference/commandline/service_scale/)
 
-[документация ]()
 
 #### Решение
-
+docker service scale -d marines=20
 
 #### Объяснение
+docker service:
+
+scale — Scale one or multiple replicated services.
+
+--detach , -d — Exit immediately instead of waiting for the service to converge.
+
+How to check logs?
+
+docker service logs -f $(docker service ps marines -f "name=marines.11" -q)
+
+docker service:
+
+scale — Scale one or multiple replicated services.
 
 
-#### Проверка
 
 ***
 
 ***
 
-### 26. 
+### 31. Force quit and delete all the services on the local swarm, in one command.
 
-[документация ]()
+[документация docker service rm](https://docs.docker.com/engine/reference/commandline/service_rm/)
 
-[документация ]()
 
 #### Решение
-
-
-#### Объяснение
-
-
-#### Проверка
-
-***
-
-***
-
-### 27. 
-
-[документация ]()
-
-[документация ]()
-
-#### Решение
-
+docker service rm $(docker service ls -q)
 
 #### Объяснение
+docker:
 
+rm — Remove one or more containers.
+docker rm --help:
 
-#### Проверка
+-f, --force — Force the removal of a running container (uses SIGKILL).
 
-***
-
-***
-
-### 28. 
-
-[документация ]()
-
-[документация ]()
-
-#### Решение
-
-
-#### Объяснение
-
-
-#### Проверка
-
-***
-
-***
-
-### 29. 
-
-[документация ]()
-
-[документация ]()
-
-#### Решение
-
-
-#### Объяснение
-
-
-#### Проверка
-
-***
-
-***
-
-### 30. 
-
-[документация ]()
-
-[документация ]()
-
-#### Решение
-
-
-#### Объяснение
-
-
-#### Проверка
-
-***
-
-***
-
-### 31. 
-
-[документация ]()
-
-[документация ]()
-
-#### Решение
-
-
-#### Объяснение
-
-
-#### Проверка
-
-***
-
-***
 
 ### 32. Принудительно заверши работу и удали все контейнеры (независимо от их статуса) одной командой.
 
